@@ -17,7 +17,7 @@ function initBoothTypeDisplay() {
   const boothSpaceCategory = document.getElementById("booth-space-category");
   const boothSpaceOptions = document.getElementById("booth-space-options");
   const boothSpaceRadios = boothSpaceOptions
-    ? boothSpaceOptions.querySelectorAll('input[name="booth_space_category"]')
+    ? boothSpaceOptions.querySelectorAll('input[name="entry.20030810"]')
     : [];
 
   // 如果元素不存在（某些頁面可能沒有），則直接返回
@@ -106,6 +106,8 @@ function initBoothTypeDisplay() {
         if (curationLink) curationLink.style.display = "none";
         if (curationLinkl) curationLinkl.style.display = "none";
       }
+    } else {
+      updateBoothSpaceDisplay(false);
     }
   }
 
