@@ -597,23 +597,22 @@
           </label>
         </div>
           <!-- 空間類別 -->
-        <div class="column">
+        <div class="column" id="booth-space-category">
           <span class="from-header">空間類別</span>
           請依需求選擇「全攤」或「半攤」空間。
            <br> <b style="color:red">食物酒水攤請勿選擇此選項。
            </b>
         </div>
-        <div class="column layout-form-column-grid-2">
+        <div class="column layout-form-column-grid-2" id="booth-space-options">
           <span class="from-description-header-ness">必填問題</span>
           <input
             type="radio"
             class="form-input-radio"
-            name="entry.7322984"
-            id="PromotionContent_Agree"
+            name="booth_space_category"
+            id="BoothSpace_Full"
             value="全攤空間"
-            required
           />
-          <label for="PromotionContent_Agree" class="form-label">
+          <label for="BoothSpace_Full" class="form-label">
             <span class="from-label-header">全攤空間</span>
             <span class="from-label-description-header"
               >約200*200cm10,000元（含税）
@@ -626,12 +625,11 @@
           <input
             type="radio"
             class="form-input-radio"
-            name="entry.7322984"
-            id="PromotionContent_Disagree"
+            name="booth_space_category"
+            id="BoothSpace_Half"
             value="半攤空間"
-            required
           />
-          <label for="PromotionContent_Disagree" class="form-label">
+          <label for="BoothSpace_Half" class="form-label">
             <span class="from-label-header">半攤空間</span>
             <span class="from-label-description-header"
               >約全攤空間一半 6,000元（含税）
@@ -903,7 +901,7 @@
       </div>
 
       <span class="description-header">Notice</span>
-      <div class="module-form layout-form-columnized">
+      <div class="module-form-columnized">
         <div class="column">
           <ol class="from-ol">
             <li>
@@ -941,7 +939,7 @@
         </div>
       </div>
       <span class="description-header">Submit</span>
-      <div class="module-form layout-form-columnized">
+      <div class="module-form-columnized">
         <div class="column">
           <span class="from-description-header">
             <strong>按下提交按鈕前，請再次檢查您輸入的回答</strong
