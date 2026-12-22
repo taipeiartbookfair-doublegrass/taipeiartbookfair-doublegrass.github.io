@@ -484,6 +484,77 @@
         </div>
       </div>
 
+      <!-- 參與時間 -->
+      <span class="description-header">Participation Time</span>
+      <div class="module-form layout-form-columnized">
+        <div class="column">
+          <span class="from-header">選擇您欲報名的週末</span>
+          請選擇您可參與的時間段。
+        </div>
+        <div class="column layout-form-column-grid-2">
+          <span class="from-description-header-ness">必填問題</span>
+
+          <input
+            type="radio"
+            class="form-input-radio"
+            name="entry.20261223"
+            id="ParticipationTime_FirstRound"
+            value="1st round"
+            required
+          />
+          <label for="ParticipationTime_FirstRound" class="form-label">
+            <span class="from-label-header">1st round</span>
+            <span class="from-label-description-header">
+              <br />2027/03/05 – 2027/03/07
+            </span>
+          </label>
+
+          <input
+            type="radio"
+            class="form-input-radio"
+            name="entry.20261223"
+            id="ParticipationTime_SecondRound"
+            value="2nd round"
+            required
+          />
+          <label for="ParticipationTime_SecondRound" class="form-label">
+            <span class="from-label-header">2nd round</span>
+            <span class="from-label-description-header">
+              <br />2027/03/12 – 2027/03/14
+            </span>
+          </label>
+
+          <input
+            type="radio"
+            class="form-input-radio"
+            name="entry.20261223"
+            id="ParticipationTime_Either"
+            value="兩個時間段都行"
+            required
+          />
+          <label for="ParticipationTime_Either" class="form-label">
+            <span class="from-label-header">兩個時間段都行</span>
+            <span class="from-label-description-header">
+            </span>
+          </label>
+          
+          <input
+            type="radio"
+            class="form-input-radio"
+            name="entry.20261223"
+            id="ParticipationTime_Both"
+            value="兩個時間段都想參加"
+            required
+          />
+          <label for="ParticipationTime_Both" class="form-label">
+            <span class="from-label-header">兩個時間段都想參加</span>
+            <span class="from-label-description-header">
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!--Preferred Booth Type-->
       <span class="description-header">Preferred Booth Type</span>
       <div class="module-form layout-form-columnized">
         <!--Preferred Booth Type-->
@@ -597,18 +668,16 @@
           </label>
         </div>
           <!-- 空間類別 -->
-        <div class="column" id="booth-space-category">
+        <div class="column" id="booth-space-category" style="display: none">
           <span class="from-header">空間類別</span>
           請依需求選擇「全攤」或「半攤」空間。
-           <br> <b style="color:red">食物酒水攤請勿選擇此選項。
-           </b>
         </div>
-        <div class="column layout-form-column-grid-2" id="booth-space-options">
+        <div class="column layout-form-column-grid-2" id="booth-space-options" style="display: none">
           <span class="from-description-header-ness">必填問題</span>
           <input
             type="radio"
             class="form-input-radio"
-            name="booth_space_category"
+            name="entry.20030810"
             id="BoothSpace_Full"
             value="全攤空間"
           />
@@ -625,7 +694,7 @@
           <input
             type="radio"
             class="form-input-radio"
-            name="booth_space_category"
+            name="entry.20030810"
             id="BoothSpace_Half"
             value="半攤空間"
           />

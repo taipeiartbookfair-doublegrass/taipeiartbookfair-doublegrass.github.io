@@ -496,6 +496,74 @@
         </div>
       </div>
 
+      <!-- Participation Time -->
+      <span class="description-header">Participation Time</span>
+      <div class="module-form layout-form-columnized">
+        <div class="column">
+          <span class="from-header">Select the weekend you would like to participate</span>
+          Please select your preferred participation time.
+        </div>
+        <div class="column layout-form-column-grid-2">
+          <span class="from-description-header-ness">Required Question</span>
+
+          <input
+            type="radio"
+            class="form-input-radio"
+            name="entry.20261223"
+            id="OverseaParticipationTime_FirstRound"
+            value="1st round"
+            required
+          />
+          <label for="OverseaParticipationTime_FirstRound" class="form-label">
+            <span class="from-label-header">1st round</span>
+            <span class="from-label-description-header">
+              <br />2027/03/05 – 2027/03/07
+            </span>
+          </label>
+
+          <input
+            type="radio"
+            class="form-input-radio"
+            name="entry.20261223"
+            id="OverseaParticipationTime_SecondRound"
+            value="2nd round"
+            required
+          />
+          <label for="OverseaParticipationTime_SecondRound" class="form-label">
+            <span class="from-label-header">2nd round</span>
+            <span class="from-label-description-header">
+              <br />2027/03/12 – 2027/03/14
+            </span>
+          </label>
+
+          <input
+            type="radio"
+            class="form-input-radio"
+            name="entry.20261223"
+            id="OverseaParticipationTime_Either"
+            value="Both rounds work for me"
+            required
+          />
+          <label for="OverseaParticipationTime_Either" class="form-label">
+            <span class="from-label-header">Both rounds work for me</span>
+            <span class="from-label-description-header"></span>
+          </label>
+
+          <input
+            type="radio"
+            class="form-input-radio"
+            name="entry.20261223"
+            id="OverseaParticipationTime_Both"
+            value="I want to participate in both rounds"
+            required
+          />
+          <label for="OverseaParticipationTime_Both" class="form-label">
+            <span class="from-label-header">I want to participate in both rounds</span>
+            <span class="from-label-description-header"></span>
+          </label>
+        </div>
+      </div>
+
       <span class="description-header">Preferred Booth Type</span>
       <div class="module-form layout-form-columnized">
         <!--Preferred Booth Type-->
@@ -529,12 +597,8 @@
           />
           <label for="PreferredBoothType_LargeBookStalls" class="form-label">
             <span class="from-label-header">Regular Book Booth</span>
-            <span class="from-label-sub-header" style="font-weight: 200"
-              >&nbsp; NTD$5,000 incl. tax</span
-            ><br />
             <span class="from-label-description-header">
-              Includes: 120 × 60 cm table ×1, chairs ×2, passes ×2, TPABF
-              Catalog ×1 (one page featured)
+              Please select either “Full Booth Space” or “Half Booth Space” below.
             </span>
           </label>
 
@@ -552,58 +616,64 @@
           />
           <label for="PreferredBoothType_CreativeProducts" class="form-label">
             <span class="from-label-header">Regular Non-Book Booth</span>
-            <span class="from-label-sub-header" style="font-weight: 200"
-              >&nbsp; NTD$8,000 incl. tax</span
-            ><br />
             <span class="from-label-description-header">
-              Includes: 120 × 60 cm table ×1, chairs ×2, passes ×2, TPABF
-              Catalog ×1 (one page featured)
+              Please select either “Full Booth Space” or “Half Booth Space” below.
             </span>
           </label>
+        </div>
 
-          <span class="from-description-header">
-            Installation Booth. For exhibitors presenting large-scale
-            installations or spatial works.
-          </span>
+        <!-- Booth Space Category -->
+        <div class="column" id="booth-space-category" style="display: none">
+          <span class="from-header">Booth Space Category</span>
+          Please select a full booth or half booth space according to your needs.
+        </div>
+        <div
+          class="column layout-form-column-grid-2"
+          id="booth-space-options"
+          style="display: none"
+        >
+          <span class="from-description-header-ness">Required Question</span>
           <input
             type="radio"
             class="form-input-radio"
-            name="entry.133172086"
-            id="PreferredBoothType_Curation"
-            value="Installation Booth"
-            required
+            name="entry.20030810"
+            id="BoothSpace_Full"
+            value="Full Booth Space"
           />
-          <label for="PreferredBoothType_Curation" class="form-label">
-            <span class="from-label-header">Installation Booth</span>
-            <span class="from-label-sub-header" style="font-weight: 200"
-              >&nbsp; NTD$10,000 incl. tax</span
-            ><br />
-            <span class="from-label-description-header">
-              Includes: 1.5 m × 1.5 m space, passes ×2, TPABF Catalog ×1 (one
-              page featured)
+          <label for="BoothSpace_Full" class="form-label">
+            <span class="from-label-header">Full Booth Space</span>
+            <span class="from-label-description-header"
+              >Approximately 200 × 200 cm, NTD$10,000 incl. tax
+              <br />• Material kit: one 180 × 60 cm tabletop, two chairs, two
+              reinforced cardboard boxes (60 × 60 × 60 cm or similar), one plant,
+              40 bamboo/wood sticks (2.2 m), one bundle of rope, two bundles of
+              cable ties, and two work passes.
+            </span>
+            <span class="from-description-header">
+              *No table legs. Assemble the booth using the material kit and
+              on-site materials.
             </span>
           </label>
 
-          <span class="from-description-header">
-            Curation Booth. For exhibitors who need a larger space to display a
-            significant amount of work.
-          </span>
           <input
             type="radio"
             class="form-input-radio"
-            name="entry.133172086"
-            id="PreferredBoothType_CurationBooth"
-            value="Curation Booth"
-            required
+            name="entry.20030810"
+            id="BoothSpace_Half"
+            value="Half Booth Space"
           />
-          <label for="PreferredBoothType_CurationBooth" class="form-label">
-            <span class="from-label-header">Curation Booth</span>
-            <span class="from-label-sub-header" style="font-weight: 200"
-              >&nbsp; NTD$50,000 incl. tax</span
-            ><br />
-            <span class="from-label-description-header">
-              Includes: 3m*3m space, 120 × 60 cm table ×2, chairs ×4, passes ×6,
-              TPABF Catalog ×1 (one page featured)
+          <label for="BoothSpace_Half" class="form-label">
+            <span class="from-label-header">Half Booth Space</span>
+            <span class="from-label-description-header"
+              >Approximately half of a full booth space, NTD$6,000 incl. tax
+              <br />• Material kit: one 120 × 45 cm tabletop, one chair (a
+              second chair is available upon request), one plant, 20
+              bamboo/wood sticks (2.2 m), one bundle of rope, one bundle of
+              cable ties, and two work passes.
+            </span>
+            <span class="from-description-header">
+              *No table legs. Assemble the booth using the material kit and
+              on-site materials.
             </span>
           </label>
         </div>
