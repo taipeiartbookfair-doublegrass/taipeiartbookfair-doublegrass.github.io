@@ -14,6 +14,11 @@ function initBoothTypeDisplay() {
   const artworkUploadl = document.getElementById("uploadArtwork-l");
   const curationLink = document.getElementById("curationLink");
   const curationLinkl = document.getElementById("curationLink-l");
+  const boothSpaceCategory = document.getElementById("booth-space-category");
+  const boothSpaceOptions = document.getElementById("booth-space-options");
+  const boothSpaceRadios = boothSpaceOptions
+    ? boothSpaceOptions.querySelectorAll('input[name="booth_space_category"]')
+    : [];
 
   // 如果元素不存在（某些頁面可能沒有），則直接返回
   if (!proposalLink || !proposalLinkl || !productLink || !productLinkl || !artworkUpload || !artworkUploadl) {
@@ -29,6 +34,12 @@ function initBoothTypeDisplay() {
 
     if (selectedBoothType) {
       const boothValue = selectedBoothType.value;
+      const showBoothSpace =
+        boothValue === "書攤" ||
+        boothValue === "創作商品" ||
+        boothValue === "Regular Book Booth" ||
+        boothValue === "Regular Non-Book Booth";
+      updateBoothSpaceDisplay(showBoothSpace);
 
       // 裝置類 / Installation Booth：需要 Portfolio Upload + Proposal Plan
       if (boothValue === "裝置類" || boothValue === "Installation Booth") {
@@ -96,6 +107,22 @@ function initBoothTypeDisplay() {
         if (curationLinkl) curationLinkl.style.display = "none";
       }
     }
+  }
+
+  function updateBoothSpaceDisplay(show) {
+    if (boothSpaceCategory) {
+      boothSpaceCategory.style.display = show ? "block" : "none";
+    }
+    if (boothSpaceOptions) {
+      boothSpaceOptions.style.display = show ? "grid" : "none";
+    }
+
+    boothSpaceRadios.forEach(function (radio) {
+      radio.required = show;
+      if (!show) {
+        radio.checked = false;
+      }
+    });
   }
 
   // 監聽攤位類型的選擇改變事件
