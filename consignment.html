@@ -384,13 +384,13 @@
 
       <form id="consignment-main-form" autocomplete="off">
         <!-- Book list -->
-        <span class="cs-pill zh">書籍清冊</span>
-        <span class="cs-pill en" style="display: none">Book List</span>
+        <span class="cs-pill zh">寄售清冊</span>
+        <span class="cs-pill en" style="display: none">Consignment List</span>
         <p
           class="zh"
           style="font-size: 0.78rem; color: #666; margin: 0.3em 0 0.8em"
         >
-          （可手動增加書籍）
+          （可手動增加書籍或商品）
         </p>
         <p
           class="en"
@@ -401,7 +401,7 @@
             display: none;
           "
         >
-          (You may add multiple books)
+          (You may add multiple books or items)
         </p>
 
         <div id="consignment-book-list"></div>
@@ -413,7 +413,17 @@
           onclick="addConsignmentBook()"
         >
           <span class="zh">＋ 新增書籍</span
-          ><span class="en" style="display: none">＋ Add Another Book</span>
+          ><span class="en" style="display: none">＋ Add Book</span>
+        </button>
+        <button
+          type="button"
+          id="consignment-add-goods-btn"
+          class="cs-add-btn"
+          style="margin-top: 0.5em"
+          onclick="addConsignmentGoods()"
+        >
+          <span class="zh">＋ 新增商品</span
+          ><span class="en" style="display: none">＋ Add Item</span>
         </button>
 
         <hr class="cs-divider" />
@@ -867,6 +877,6 @@
       </div>
     </div>
     <script src="js/cookie.js?v=20260512c"></script>
-    <script src="js/consignment.js?v=20260611a"></script>
+    <script src="js/consignment.js?v=20261224a"></script>
   </body>
 </html>

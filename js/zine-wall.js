@@ -365,13 +365,18 @@ let dropupFilteredList = [];
 let dropupCurrentIndex = 0;
 let dropupImageIndex = 0;
 
+/** 取得篩選選單的值；選單在 HTML 裡被拿掉（不存在）時當作沒篩選 */
+function selectValue(selectEl) {
+  return selectEl ? selectEl.value.trim() : "";
+}
+
 /** 依目前篩選條件過濾 */
 function getFilteredRecords() {
-  const cat = categorySelect.value.trim();
-  const creator = creatorSelect.value.trim();
-  const from = fromSelect.value.trim();
-  const language = languageSelect.value.trim();
-  const year = yearSelect.value.trim();
+  const cat = selectValue(categorySelect);
+  const creator = selectValue(creatorSelect);
+  const from = selectValue(fromSelect);
+  const language = selectValue(languageSelect);
+  const year = selectValue(yearSelect);
   return allRecords.filter((r) => {
     if (cat && categoryKey && String(r[categoryKey] || "").trim() !== cat)
       return false;
@@ -705,7 +710,7 @@ function renderDropupContent() {
       dd.textContent = val;
 
       // 創作者欄位可點擊，點擊後篩選到相同創作者
-      if (label === "創作者 Creator" && creatorKey && val) {
+      if (label === "創作者 Creator" && creatorKey && val && creatorSelect) {
         dd.style.cursor = "pointer";
         dd.style.textDecoration = "underline";
         dd.style.color = "var(--color-seven, rgb(52, 77, 203))";
@@ -760,6 +765,18 @@ function applyFilters() {
   renderCardsWithStagger(filtered);
 }
 
+/** 把選項填進篩選選單；選單不存在就跳過 */
+function fillSelect(selectEl, values) {
+  if (!selectEl) return;
+  selectEl.innerHTML = '<option value="">全部 All</option>';
+  values.forEach((v) => {
+    const opt = document.createElement("option");
+    opt.value = v;
+    opt.textContent = v;
+    selectEl.appendChild(opt);
+  });
+}
+
 /** 載入全部資料並初始化篩選選單 */
 async function loadAll() {
   if (!loadingEl || !gridEl) return;
@@ -804,43 +821,19 @@ async function loadAll() {
 
     // 分類選單
     const categories = getUniqueValues(allRecords, categoryKey);
-    categorySelect.innerHTML = '<option value="">全部 All</option>';
-    categories.forEach((v) => {
-      const opt = document.createElement("option");
-      opt.value = v;
-      opt.textContent = v;
-      categorySelect.appendChild(opt);
-    });
+    fillSelect(categorySelect, categories);
 
     // 創作者選單
     const creators = getUniqueValues(allRecords, creatorKey);
-    creatorSelect.innerHTML = '<option value="">全部 All</option>';
-    creators.forEach((v) => {
-      const opt = document.createElement("option");
-      opt.value = v;
-      opt.textContent = v;
-      creatorSelect.appendChild(opt);
-    });
+    fillSelect(creatorSelect, creators);
 
     // 來自選單
     const froms = getUniqueValues(allRecords, fromKey);
-    fromSelect.innerHTML = '<option value="">全部 All</option>';
-    froms.forEach((v) => {
-      const opt = document.createElement("option");
-      opt.value = v;
-      opt.textContent = v;
-      fromSelect.appendChild(opt);
-    });
+    fillSelect(fromSelect, froms);
 
     // 語言選單
     const languages = getUniqueValues(allRecords, languageKey);
-    languageSelect.innerHTML = '<option value="">全部 All</option>';
-    languages.forEach((v) => {
-      const opt = document.createElement("option");
-      opt.value = v;
-      opt.textContent = v;
-      languageSelect.appendChild(opt);
-    });
+    fillSelect(languageSelect, languages);
 
     // 年份選單（由大到小）
     const years = getUniqueValues(allRecords, yearKey).sort((a, b) => {
@@ -849,13 +842,7 @@ async function loadAll() {
       if (!isNaN(na) && !isNaN(nb)) return nb - na;
       return String(b).localeCompare(String(a));
     });
-    yearSelect.innerHTML = '<option value="">全部 All</option>';
-    years.forEach((v) => {
-      const opt = document.createElement("option");
-      opt.value = v;
-      opt.textContent = v;
-      yearSelect.appendChild(opt);
-    });
+    fillSelect(yearSelect, years);
 
     loadingEl.style.display = "none";
     applyFilters();
@@ -867,11 +854,11 @@ async function loadAll() {
 }
 
 // 篩選變更時重繪
-categorySelect.addEventListener("change", applyFilters);
-creatorSelect.addEventListener("change", applyFilters);
-fromSelect.addEventListener("change", applyFilters);
-languageSelect.addEventListener("change", applyFilters);
-yearSelect.addEventListener("change", applyFilters);
+[categorySelect, creatorSelect, fromSelect, languageSelect, yearSelect].forEach(
+  (selectEl) => {
+    if (selectEl) selectEl.addEventListener("change", applyFilters);
+  },
+);
 
 // 回到頂部（與 ticketvisit 一致）
 const backToTop = document.getElementById("backToTop");
