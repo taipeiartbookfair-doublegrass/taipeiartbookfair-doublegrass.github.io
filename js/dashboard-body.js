@@ -249,10 +249,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // 控制編輯頁電力需求顯示
-    const boothType = document.getElementById("booth-type")?.textContent.trim();
+    // 是否需要申報電力：由 dashboard-basic.js 依「攤種設定」electricity 欄設定
     const editElectricityRow = document.getElementById("edit-electricity-row");
     if (editElectricityRow) {
-      if (boothType === "食物酒水攤" || boothType === "裝置攤") {
+      if (window.boothNeedsElectricity) {
         editElectricityRow.style.display = "block";
       } else {
         editElectricityRow.style.display = "none";

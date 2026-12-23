@@ -580,46 +580,10 @@
           acceptance. Accepted applicants must complete booth fee payment within
           two weeks, otherwise participation will be automatically cancelled.
         </div>
-        <div class="column layout-form-column-grid-1">
+        <div class="column layout-form-column-grid-1" id="booth-type-options" data-form="oversea">
+          <!-- 攤種選項由 js/main.js 依試算表「攤種設定」產生 -->
           <span class="from-description-header-ness">Required Question</span>
-          <span class="from-description-header">
-            Regular Book Booth. For exhibitors whose primary practice or sales
-            focus on books. Applicants must submit at least three previously
-            published titles and relevant review materials.
-          </span>
-          <input
-            type="radio"
-            class="form-input-radio"
-            name="entry.133172086"
-            id="PreferredBoothType_LargeBookStalls"
-            value="Regular Book Booth"
-            required
-          />
-          <label for="PreferredBoothType_LargeBookStalls" class="form-label">
-            <span class="from-label-header">Regular Book Booth</span>
-            <span class="from-label-description-header">
-              Please select either “Full Booth Space” or “Half Booth Space” below.
-            </span>
-          </label>
-
-          <span class="from-description-header">
-            Regular Non-Book Booth. For exhibitors whose main works or products
-            are non-book items.
-          </span>
-          <input
-            type="radio"
-            class="form-input-radio"
-            name="entry.133172086"
-            id="PreferredBoothType_CreativeProducts"
-            value="Regular Non-Book Booth"
-            required
-          />
-          <label for="PreferredBoothType_CreativeProducts" class="form-label">
-            <span class="from-label-header">Regular Non-Book Booth</span>
-            <span class="from-label-description-header">
-              Please select either “Full Booth Space” or “Half Booth Space” below.
-            </span>
-          </label>
+          <span>Loading booth types...</span>
         </div>
 
         <!-- Booth Space Category -->
@@ -632,50 +596,7 @@
           id="booth-space-options"
           style="display: none"
         >
-          <span class="from-description-header-ness">Required Question</span>
-          <input
-            type="radio"
-            class="form-input-radio"
-            name="entry.20030810"
-            id="BoothSpace_Full"
-            value="Full Booth Space"
-          />
-          <label for="BoothSpace_Full" class="form-label">
-            <span class="from-label-header">Full Booth Space</span>
-            <span class="from-label-description-header"
-              >Approximately 200 × 200 cm, NTD$10,000 incl. tax
-              <br />• Material kit: one 180 × 60 cm tabletop, two chairs, two
-              reinforced cardboard boxes (60 × 60 × 60 cm or similar), one plant,
-              40 bamboo/wood sticks (2.2 m), one bundle of rope, two bundles of
-              cable ties, and two work passes.
-            </span>
-            <span class="from-description-header">
-              *No table legs. Assemble the booth using the material kit and
-              on-site materials.
-            </span>
-          </label>
-
-          <input
-            type="radio"
-            class="form-input-radio"
-            name="entry.20030810"
-            id="BoothSpace_Half"
-            value="Half Booth Space"
-          />
-          <label for="BoothSpace_Half" class="form-label">
-            <span class="from-label-header">Half Booth Space</span>
-            <span class="from-label-description-header"
-              >Approximately half of a full booth space, NTD$6,000 incl. tax
-              <br />• Material kit: one 120 × 45 cm tabletop, one chair (a
-              second chair is available upon request), one plant, 20
-              bamboo/wood sticks (2.2 m), one bundle of rope, one bundle of
-              cable ties, and two work passes.
-            </span>
-            <span class="from-description-header">
-              *No table legs. Assemble the booth using the material kit and
-              on-site materials.
-            </span>
-          </label>
+          <!-- 空間選項由 js/main.js 依試算表「空間設定」產生 -->
         </div>
       </div>
 
@@ -1001,6 +922,7 @@
         <div
           class="column question-ProductLinks"
           id="productLink"
+          data-q="product"
           style="display: none"
         >
           <span class="from-header">Product Description</span>
@@ -1009,6 +931,7 @@
         <div
           class="column layout-form-column-grid-1 question-ProductLinks"
           id="productLink-l"
+          data-q="product"
           style="display: none"
         >
           <span class="from-description-header-ness">Required Question</span
@@ -1025,6 +948,7 @@
         <div
           class="column question-WorkLinks"
           id="uploadArtwork"
+          data-q="portfolio"
           style="display: none"
         >
           <span class="from-header">Portfolio Upload</span>
@@ -1045,6 +969,7 @@
         <div
           class="column layout-form-column-grid-1 question-ProductLinks"
           id="uploadArtwork-l"
+          data-q="portfolio"
           style="display: none"
         >
           <span class="from-description-header-ness">
@@ -1076,6 +1001,7 @@
         <div
           class="column question-PlanLinks"
           id="proposalLink"
+          data-q="proposal"
           style="display: none"
         >
           <span class="from-header">Proposal Plan</span>
@@ -1085,6 +1011,7 @@
         <div
           class="column layout-form-column-grid-1 question-PlanLinks"
           id="proposalLink-l"
+          data-q="proposal"
           style="display: none"
         >
           <span class="from-description-header-ness">
@@ -1116,6 +1043,7 @@
         <div
           class="column question-CurationLinks"
           id="curationLink"
+          data-q="curation"
           style="display: none"
         >
           <span class="from-header"
@@ -1132,6 +1060,7 @@
         <div
           class="column layout-form-column-grid-1 question-CurationLinks"
           id="curationLink-l"
+          data-q="curation"
           style="display: none"
         >
           <span class="from-description-header-ness">
@@ -1301,6 +1230,7 @@
 
     <script src="js/uploadoversea.js"></script>
     <script src="js/identity.js"></script>
+    <script src="js/booth-config.js"></script>
     <script src="js/main.js"></script>
     <script src="js/yes.js"></script>
     <script src="js/password.js"></script>
