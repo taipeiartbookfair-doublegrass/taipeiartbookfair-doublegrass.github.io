@@ -230,8 +230,18 @@
       }
 
     </style>
+    <link rel="stylesheet" href="css/auth.css?v=20261224a" />
   </head>
   <body>
+    <!-- 跟主頁一樣的頂部導覽（樣式在 css/auth.css） -->
+    <header class="auth-header">
+      <ul class="auth-nav">
+        <li><a href="https://www.taipeiartbookfair.com">HOME</a></li>
+        <li><a href="https://shop.taipeiartbookfair.com/" target="_blank">STORE</a></li>
+        <li><a href="about">ABOUT</a></li>
+      </ul>
+    </header>
+
     <!-- <div class="undermaintenance">
       <p>徵件期間，攤商管理頁面暫停開放。<br />
         The exhibitor management page will be temporarily closed during the open-call period.<br />
@@ -261,6 +271,10 @@
         </div>
         <div class="submit-box">
           <button type="submit">登入 Log In</button>
+        </div>
+        <div class="signup-box">
+          <span class="signup-hint">還沒有帳號？Don't have an account?</span>
+          <a href="signup.html" class="auth-btn-secondary">註冊 Sign Up</a>
         </div>
       </form>
       <div id="login-loading" style="cursor: pointer; position: relative">
