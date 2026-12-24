@@ -359,3 +359,10 @@ button.btn-secondary:hover:not(:disabled) {
     flex-wrap: wrap;
   }
 }
+
+/* 忘記密碼頁：框框不要撐滿畫面，讓下方欄位一眼看得到 */
+#step-1.login-form {
+  flex: 0 0 auto;
+  min-height: 0;
+  justify-content: flex-start;
+}

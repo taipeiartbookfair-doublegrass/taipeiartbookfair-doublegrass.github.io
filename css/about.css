@@ -368,3 +368,13 @@
     grid-column: span 2;
   }
 }
+
+/* 尚未開放的按鈕（例如 Archive）：不可點、沒有 hover 效果 */
+.ag-card-btn--soon,
+.ag-card-btn--soon:hover {
+  background: transparent;
+  color: #111110;
+  opacity: 0.45;
+  border-style: dashed;
+  cursor: default;
+}
