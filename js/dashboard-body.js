@@ -116,8 +116,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const OPEN_CALL_IFRAME_LOCAL = "localapplication.html?embed=1";
-  const OPEN_CALL_IFRAME_OVERSEA = "overseaapplication.html?embed=1";
+  const OPEN_CALL_IFRAME_LOCAL = "localapplication?embed=1";
+  const OPEN_CALL_IFRAME_OVERSEA = "overseaapplication?embed=1";
 
   /** 若 HTML 仍為舊檔名（如 *_20251218_invite.html），強制改為目前申請頁，避免 iframe 404 */
   function ensureOpenCallIframeSrc() {

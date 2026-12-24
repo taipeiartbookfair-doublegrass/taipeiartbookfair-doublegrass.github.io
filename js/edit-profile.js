@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const region = getCookie("region");
 
       if (!account || !region) {
-        window.location.href = "login.html";
+        window.location.href = "login";
       }
 
       const BIO_ZH_MAX = 80;
@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
             await new Promise((resolve) => setTimeout(resolve, 1000));
           }
-          window.location.href = "dashboard-TPABF.html";
+          window.location.href = "dashboard-TPABF";
         } else {
           // 隱藏 loading 遮罩
           document.getElementById("loading-mask").style.display = "none";

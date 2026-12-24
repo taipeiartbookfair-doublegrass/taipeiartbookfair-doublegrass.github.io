@@ -3,7 +3,7 @@ const account = getCookie("account");
 const region = getCookie("region");
 
 if (!account || !region) {
-  window.location.href = "login.html";
+  window.location.href = "login";
 }
 
 const apiUrl =
@@ -193,7 +193,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       setCookie("account", "", -1);
       setCookie("region", "", -1);
       setCookie("login", "", -1);
-      window.location.href = "login.html";
+      window.location.href = "login";
       return;
     }
   } catch (error) {

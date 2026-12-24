@@ -136,7 +136,7 @@
           </a>
           <!-- ...existing code... -->
           <a
-            href="index.html"
+            href="./"
             style="text-decoration: none"
             onclick="logoutAndRedirect(event);"
           >
@@ -156,7 +156,7 @@
                     "=;expires=" + new Date().toUTCString() + ";path=/"
                   );
               });
-              window.location.href = "index.html";
+              window.location.href = "./";
             }
           </script>
         </td>
@@ -1385,13 +1385,13 @@
               id="opencall-frame-local"
               class="opencall-dashboard-iframe"
               title="Open Call — 本地申請"
-              src="localapplication.html?embed=1"
+              src="localapplication?embed=1"
             ></iframe>
             <iframe
               id="opencall-frame-oversea"
               class="opencall-dashboard-iframe opencall-dashboard-iframe--hidden"
               title="Open Call — Overseas Application"
-              src="overseaapplication.html?embed=1"
+              src="overseaapplication?embed=1"
             ></iframe>
           </div>
         </td>
@@ -1401,7 +1401,7 @@
           <iframe
             id="consignment-iframe"
             title="寄售申請 Consignment"
-            src="consignment.html"
+            src="consignment"
             style="width:100%; height:100vh; border:none; display:block;"
           ></iframe>
         </td>
